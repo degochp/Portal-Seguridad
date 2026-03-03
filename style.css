@@ -1,0 +1,153 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #f8fafc;
+  margin: 0;
+}
+
+header {
+  background: #1e293b;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1, h2, h3 {
+  margin: 0.5rem 0;
+}
+
+/* LOGIN */
+.login-container {
+  width: 300px;
+  margin: 100px auto;
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.login-container input,
+button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+/* BOTONES */
+button {
+  background: #38bdf8;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #0ea5e9;
+  transform: scale(1.05);
+}
+
+.error { color: #f87171; }
+.hidden { display: none; }
+
+/* DASHBOARD */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 40px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 30px;
+  text-align: center;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 1.2rem;
+}
+
+.card:hover {
+  background: #334155;
+  transform: scale(1.05);
+}
+
+/* SECCIONES GENERALES */
+section {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px;
+}
+
+ul { list-style: none; padding: 0; }
+
+/* PERFIL */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-profile button {
+  background: #f87171;
+}
+
+.user-profile button:hover {
+  background: #ef4444;
+}
+
+/* ===== CENTRO DE MONITOREO ===== */
+
+.monitor {
+  padding: 30px;
+}
+
+.monitor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.monitor-card {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+  transition: 0.3s;
+}
+
+.monitor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(56,189,248,0.4);
+}
+
+.monitor-card h3 {
+  color: #38bdf8;
+}
+
+.monitor-card p {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.monitor-card.wide {
+  grid-column: span 3;
+  text-align: left;
+}
+
+#liveActivity {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+#liveActivity li {
+  padding: 6px;
+  border-bottom: 1px solid #334155;
+  font-size: 0.9rem;
+}

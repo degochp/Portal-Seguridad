@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Backups</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📂 Gestión de Backups</h1>
+    <button onclick="location.href='dashboard.html'">⬅ Volver al Panel</button>
+  </header>
+
+  <main class="content">
+    <!-- Sección de Acciones -->
+    <section class="actions">
+      <h2>Acciones</h2>
+      <p>Selecciona uno o varios archivos para hacer backup:</p>
+      <button id="backupBtn" onclick="seleccionarArchivos()">Hacer Backup</button>
+      <p id="archivoSeleccionado">Ningún archivo seleccionado</p>
+    </section>
+
+    <!-- Sección de Historial -->
+    <section class="history">
+      <h2>Historial de Backups</h2>
+      <ul id="backupHistory"></ul>
+      <button onclick="limpiarHistorial()">🗑 Limpiar historial</button>
+    </section>
+  </main>
+
+  <script>
+    // Cargar historial de backups desde localStorage al iniciar
+    document.addEventListener('DOMContentLoaded', () => {
+      const historialGuardado = JSON.parse(localStorage.getItem('backupHistorial')) || [];
+      historialGuardado.reverse().forEach(item => agregarHistorial(item.nombre, item.fecha, false));
+    });
+
+    function seleccionarArchivos() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.multiple = true;
+
+      input.onchange = e => {
+        const archivos = Array.from(e.target.files);
+        if (archivos.length === 0) return;
+
+        document.getElementById('archivoSeleccionado').textContent =
+          "Archivos seleccionados: " + archivos.map(f => f.name).join(', ');
+
+        archivos.forEach(archivo => descargarBackup(archivo));
+      };
+
+      input.click();
+    }
+
+    function descargarBackup(archivo) {
+      const url = URL.createObjectURL(archivo);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = archivo.name;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      const fecha = new Date();
+      agregarHistorial(archivo.name, fecha);
+
+      alert(`Backup realizado: ${archivo.name}`);
+    }
+
+    function agregarHistorial(nombreArchivo, fecha = new Date(), guardar = true) {
+      const lista = document.getElementById('backupHistory');
+      const li = document.createElement('li');
+      li.textContent = `${nombreArchivo} → ${fecha.toLocaleString()}`;
+      lista.prepend(li);
+
+      if (guardar) {
+        const historialGuardado = JSON.parse(localStorage.getItem('backupHistorial')) || [];
+        historialGuardado.push({ nombre: nombreArchivo, fecha: fecha.toLocaleString() });
+        localStorage.setItem('backupHistorial', JSON.stringify(historialGuardado));
+      }
+    }
+
+    function limpiarHistorial() {
+      if(confirm("¿Seguro que quieres limpiar todo el historial de backups?")) {
+        localStorage.removeItem('backupHistorial');
+        document.getElementById('backupHistory').innerHTML = '';
+        document.getElementById('archivoSeleccionado').textContent = "Ningún archivo seleccionado";
+        alert("Historial limpiado.");
+      }
+    }
+  </script>
+</body>
+</html>
+

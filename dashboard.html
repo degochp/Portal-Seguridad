@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel de Seguridad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="user-profile">
+    <span id="usernameDisplay">Usuario: 👤 Administrador</span>
+    <button title="Cerrar sesión" onclick="cerrarSesion()">Cerrar sesión</button>
+  </div>
+  <h1>🔐 Portal de Seguridad</h1>
+</header>
+
+<main class="dashboard">
+  <div class="card" onclick="location.href='backups.html'">
+    📂 Gestión de Backups
+  </div>
+
+  <div class="card" onclick="location.href='siem.html'">
+    📊 SIEM (Estadísticas y Logs)
+  </div>
+
+  <div class="card" onclick="location.href='ids.html'">
+    🛡️ IDS/IPS (Reglas de Defensa)
+  </div>
+
+</main>
+
+<!-- NUEVO PANEL INFERIOR -->
+<section class="monitor">
+  <h2>📡 Centro de Monitoreo en Vivo</h2>
+
+  <div class="monitor-grid">
+    <div class="monitor-card">
+      <h3>Ataques Detectados</h3>
+      <p id="statAttacks">0</p>
+    </div>
+
+    <div class="monitor-card">
+      <h3>Eventos Analizados</h3>
+      <p id="statEvents">0</p>
+    </div>
+
+    <div class="monitor-card">
+      <h3>Estado del Sistema</h3>
+      <p id="statStatus">Seguro</p>
+    </div>
+
+    <div class="monitor-card wide">
+      <h3>Actividad en Tiempo Real</h3>
+      <ul id="liveActivity"></ul>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

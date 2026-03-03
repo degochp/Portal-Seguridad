@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>IDS/IPS - Reglas de Seguridad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🛡 IDS/IPS - Detección y Prevención</h1>
+    <button onclick="location.href='dashboard.html'">⬅ Volver al Panel</button>
+  </header>
+
+  <main class="content">
+    <section>
+      <h2>Agregar Regla</h2>
+      <input type="text" id="ruleInput" placeholder="Ej: bloquear IP 192.168.1.10">
+      <button id="addRule">Agregar</button>
+    </section>
+
+    <section>
+      <h2>Reglas Configuradas</h2>
+      <ul id="rulesList"></ul>
+    </section>
+
+  <section>
+  <h2>Monitoreo en Tiempo Real</h2>
+  <button id="startMonitor">Iniciar Monitoreo</button>
+  <button id="stopMonitor">Detener</button>
+
+  <div id="console" class="console"></div>
+</section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
